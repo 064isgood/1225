@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>給老婆的聖誕禮物 三選一</title>
+<meta name="claude:search" content="A Christmas gift page where a wife picks one of three wrapped presents: a Dyson V8 cordless vacuum, AirPods Pro earbuds, or a Jo Malone Christmas fragrance set. Tap a box to peek inside, then confirm your choice for a confetti reveal. Warm pine green, cranberry and gold look with falling snow. Also known as a pick-one gift surprise or digital gift card.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;900&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme: dark;
+  box-sizing: border-box;
+  --pine:#12301f; --pine-2:#1b4a31; --cran:#b3263a; --gold:#e8be63; --snow:#fbf6ee; --kraft:#c9a27a;
+  --ink:#fbf6ee; --muted:#cfd8cf;
+  padding-top: env(safe-area-inset-top,0px);
+  padding-bottom: env(safe-area-inset-bottom,0px);
+}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;min-height:100%;background:radial-gradient(120% 80% at 50% 0%,var(--pine-2),var(--pine) 70%);color:var(--ink);font-family:"Noto Sans TC",system-ui,sans-serif;line-height:1.7;overflow-x:hidden}
+main{position:relative;z-index:2;max-width:980px;margin:0 auto;padding:40px 20px 56px;text-align:center}
+h1{font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(28px,6vw,48px);line-height:1.25;margin:0 0 10px;letter-spacing:.04em}
+.lead{color:var(--muted);margin:0 auto 36px;max-width:30em}
+.gifts{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.gift{all:unset;cursor:pointer;display:block;padding:10px 6px 0;border-radius:16px;transition:transform .25s}
+.gift:hover,.gift:focus-visible{transform:translateY(-8px) rotate(-1.5deg)}
+.gift:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.box{position:relative;aspect-ratio:1/1;max-width:240px;margin:0 auto;border-radius:10px;background:var(--c);box-shadow:0 18px 30px rgba(0,0,0,.35)}
+.box::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:18%;transform:translateX(-50%);background:var(--r)}
+.box::after{content:"";position:absolute;top:50%;left:0;right:0;height:18%;transform:translateY(-50%);background:var(--r)}
+.lid{position:absolute;left:-5%;right:-5%;top:-4%;height:20%;border-radius:8px;background:var(--c);box-shadow:0 4px 8px rgba(0,0,0,.25);z-index:1;filter:brightness(1.1)}
+.lid::after{content:"";position:absolute;left:41%;width:18%;top:0;bottom:0;background:var(--r)}
+.bow{position:absolute;left:50%;top:-14%;width:36%;height:20%;transform:translateX(-50%);z-index:2;display:flex;justify-content:center}
+.bow i{width:50%;height:100%;border:6px solid var(--r);border-radius:60% 60% 60% 60%;filter:brightness(1.05)}
+.bow i:first-child{transform:rotate(-25deg)}.bow i:last-child{transform:rotate(25deg)}
+.tag{margin-top:16px;font-family:"Noto Serif TC",serif;font-weight:600;font-size:18px}
+.hint{display:block;color:var(--muted);font-size:14px}
+dialog{border:0;padding:0;background:transparent;color:var(--ink);max-width:min(92vw,440px);width:100%}
+dialog::backdrop{background:rgba(5,20,12,.78)}
+.card{background:var(--snow);color:#2a1b17;border-radius:18px;padding:32px 26px 26px;text-align:center;border-top:8px solid var(--cran);animation:pop .3s ease-out}
+@keyframes pop{from{transform:scale(.85) rotate(-2deg);opacity:0}to{transform:none;opacity:1}}
+.icon{font-size:76px;line-height:1.1}
+.card h2{font-family:"Noto Serif TC",serif;font-weight:900;font-size:26px;margin:8px 0 6px}
+.card p{margin:0 0 20px;color:#5a4640}
+.row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+button.btn{font:inherit;font-weight:500;border:0;border-radius:999px;padding:12px 26px;cursor:pointer}
+.btn.main{background:var(--cran);color:#fff}.btn.alt{background:#eadfce;color:#2a1b17}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.done{display:none;padding:20px 0}
+.done.on{display:block}
+.done .icon{font-size:96px}
+.done h2{font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(26px,5vw,40px);margin:10px 0}
+.done p{color:var(--muted);max-width:28em;margin:0 auto 24px}
+.pick.off{display:none}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.flake{position:absolute;top:-20px;color:#fff;opacity:.8;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) translateX(var(--dx))}}
+.bit{position:fixed;z-index:5;pointer-events:none;width:10px;height:14px;animation:burst 1.6s ease-out forwards}
+@keyframes burst{to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+@media (max-width:640px){.gifts{grid-template-columns:1fr;gap:34px}.box{max-width:180px}}
+@media (prefers-reduced-motion:reduce){.flake,.bit{display:none}.card{animation:none}.gift{transition:none}}
+</style>
+</head>
+<body>
+<div id="fx" aria-hidden="true"></div>
+<main>
+  <section class="pick" id="pick">
+    <h1>老婆，聖誕快樂</h1>
+    <p class="lead">我準備了三份禮物，但你只能拆一份。點開看看，選你最想要的那一個。</p>
+    <div class="gifts" id="gifts"></div>
+  </section>
+  <section class="done" id="done" aria-live="polite">
+    <div class="icon" id="dIcon"></div>
+    <h2 id="dTitle"></h2>
+    <p id="dText"></p>
+    <button class="btn alt" id="again" type="button">重新選一次</button>
+  </section>
+</main>
+
+<dialog id="dlg" aria-labelledby="cName">
+  <div class="card">
+    <div class="icon" id="cIcon"></div>
+    <h2 id="cName"></h2>
+    <p id="cText"></p>
+    <div class="row">
+      <button class="btn alt" id="back" type="button">再看看</button>
+      <button class="btn main" id="take" type="button">就選這個</button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+const GIFTS=[
+ {key:"dyson",label:"禮物 A",icon:"🧹",name:"Dyson V8 無線吸塵器",text:"無線輕巧，家裡一圈吸完不用再拖著線跑。家事變輕鬆，你就有更多時間做自己的事。",c:"#b3263a",r:"#e8be63"},
+ {key:"airpods",label:"禮物 B",icon:"🎧",name:"AirPods Pro",text:"主動降噪，通勤、追劇、散步都能有自己的小世界。",c:"#2f6b4a",r:"#fbf6ee"},
+ {key:"jo",label:"禮物 C",icon:"🕯️",name:"Jo Malone 聖誕香氛禮盒",text:"溫暖的香氣放進節日裡，回到家就像走進聖誕節。",c:"#c9a27a",r:"#b3263a"}
+];
+const $=id=>document.getElementById(id);
+const wrap=$("gifts"),dlg=$("dlg");
+let cur=null;
+
+GIFTS.forEach((g,i)=>{
+  const b=document.createElement("button");
+  b.className="gift";b.type="button";
+  b.setAttribute("aria-label","打開"+g.label);
+  b.innerHTML='<div class="box" style="--c:'+g.c+';--r:'+g.r+'"><div class="lid"></div><div class="bow"><i></i><i></i></div></div><div class="tag">'+g.label+'<span class="hint">點一下打開看看</span></div>';
+  b.addEventListener("click",()=>openGift(i));
+  wrap.appendChild(b);
+});
+
+function openGift(i){
+  cur=GIFTS[i];
+  $("cIcon").textContent=cur.icon;$("cName").textContent=cur.name;$("cText").textContent=cur.text;
+  dlg.showModal();
+}
+$("back").addEventListener("click",()=>dlg.close());
+dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
+$("take").addEventListener("click",()=>{
+  dlg.close();
+  $("dIcon").textContent=cur.icon;
+  $("dTitle").textContent="你選了：「"+cur.name+"」";
+  $("dText").textContent="好，這份就是你的了。聖誕快樂，我愛你。";
+  $("pick").classList.add("off");$("done").classList.add("on");
+  window.scrollTo(0,0);confetti();
+});
+$("again").addEventListener("click",()=>{
+  $("done").classList.remove("on");$("pick").classList.remove("off");
+});
+
+function confetti(){
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  const cols=["#b3263a","#e8be63","#fbf6ee","#2f6b4a"];
+  for(let n=0;n<70;n++){
+    const d=document.createElement("i");d.className="bit";
+    const a=Math.random()*Math.PI*2,s=120+Math.random()*320;
+    d.style.cssText="left:50%;top:40%;background:"+cols[n%4]+";--x:"+Math.cos(a)*s+"px;--y:"+(Math.sin(a)*s+180)+"px;--r:"+(Math.random()*720)+"deg";
+    document.body.appendChild(d);setTimeout(()=>d.remove(),1700);
+  }
+}
+
+(function snow(){
+  const fx=$("fx");
+  for(let n=0;n<28;n++){
+    const f=document.createElement("span");f.className="flake";f.textContent="❄";
+    f.style.cssText="left:"+Math.random()*100+"%;font-size:"+(10+Math.random()*14)+"px;animation-duration:"+(9+Math.random()*10)+"s;animation-delay:-"+Math.random()*14+"s;--dx:"+(Math.random()*80-40)+"px";
+    fx.appendChild(f);
+  }
+})();
+</script>
+</body>
+</html>
